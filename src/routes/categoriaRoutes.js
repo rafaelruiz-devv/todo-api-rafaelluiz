@@ -9,4 +9,6 @@ router.get("/:id", validarId, categoriaController.buscarPorId);
 router.post("/", categoriaController.criar);
 router.delete("/:id", validarId, categoriaController.deletar);
 
+
+
 module.exports = router;

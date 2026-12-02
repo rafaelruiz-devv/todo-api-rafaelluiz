@@ -6,7 +6,9 @@ async function listarCategorias() {
 }
 
 async function buscarCategoriaPorId(id) {
-  const [linhas] = await db.query("SELECT * FROM categorias WHERE id = ?", [id]);
+  const [linhas] = await db.query("SELECT * FROM categorias WHERE id = ?", [
+    id,
+  ]);
   return linhas[0];
 }
 
@@ -16,15 +18,26 @@ function validarCategoria(dados) {
 }
 
 async function criarCategoria(dados) {
-  const [resultado] = await db.query("INSERT INTO categorias (nome) VALUES (?)", [
-    dados.nome,
-  ]);
+  const [resultado] = await db.query(
+    "INSERT INTO categorias (nome) VALUES (?)",
+    [dados.nome],
+  );
   return await buscarCategoriaPorId(resultado.insertId);
 }
 
 async function deletarCategoria(id) {
-  const [resultado] = await db.query("DELETE FROM categorias WHERE id = ?", [id]);
+  const [resultado] = await db.query("DELETE FROM categorias WHERE id = ?", [
+    id,
+  ]);
   return resultado.affectedRows > 0;
+}
+async function atualizarCategoria(id, dados) {
+  const [resultado] = await db.query("UPDATE categorias SET nome = ? WHERE id = ?", [
+    dados.nome,
+    id,
+  ]);
+  if (resultado.affectedRows === 0) return null;
+  return await buscarCategoriaPorId(id);
 }
 
 module.exports = {
@@ -32,5 +45,6 @@ module.exports = {
   listarCategorias,
   buscarCategoriaPorId,
   criarCategoria,
+  atualizarCategoria,
   deletarCategoria,
 };
